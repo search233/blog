@@ -1,4 +1,4 @@
-baseURL                = "https://blog.pterocaryz.top/"
+baseURL                = "https://blog.pterocaryz.com/"
 locale                 = "zh-cn"
 title                  = "my-blog"
 # Theme i18n support
