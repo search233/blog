@@ -1,7 +1,35 @@
-// Stack calls this hook after load. Its anchor handler still owns navigation.
+// Share one set of links, groups and event handlers across both layouts.
+function setupMobileOutline(outline: HTMLElement) {
+    const inline = document.querySelector<HTMLElement>('.article-toc')
+    const trigger = document.querySelector<HTMLButtonElement>('.outline-trigger')
+    const sheet = document.querySelector<HTMLDialogElement>('#outline-sheet')
+    if (!inline || !trigger || !sheet?.showModal) return
+
+    const sidebar = outline.parentElement!
+    const desktop = matchMedia('(min-width: 1024px)')
+    const placeOutline = () => {
+        if (sheet.open) sheet.close()
+        if (desktop.matches) sidebar.append(outline)
+        else sheet.append(outline)
+    }
+    // Keep the original inline <details> as the no-script fallback.
+    inline.replaceChildren(trigger, sheet)
+    trigger.hidden = false
+    trigger.addEventListener('click', () => sheet.showModal())
+    outline.querySelector('.outline-close')!.addEventListener('click', () => sheet.close())
+    sheet.addEventListener('click', event => {
+        if (event.target !== sheet) return
+        const box = sheet.getBoundingClientRect()
+        if (event.clientY < box.top || event.clientX < box.left || event.clientX > box.right) sheet.close()
+    })
+    desktop.addEventListener('change', placeOutline)
+    placeOutline()
+    return trigger.querySelector('span')!
+}
+
 export function setupScrollspy() {
     const nav = document.querySelector<HTMLElement>('.article-outline nav')
-    const toggleAll = document.querySelector<HTMLButtonElement>('.outline-header button')
+    const toggleAll = document.querySelector<HTMLButtonElement>('.outline-header [data-expand]')
     if (!nav || !toggleAll) return
 
     const sections = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')).flatMap(link => {
@@ -11,12 +39,14 @@ export function setupScrollspy() {
         return heading && chapter ? [{link, heading, chapter}] : []
     })
     if (!sections.length) return
+    const mobileLabel = setupMobileOutline(nav.parentElement!)
 
     let current: HTMLAnchorElement | undefined
     let currentChapter: Element | undefined
     let jumpTarget: typeof sections[number] | undefined
     const update = (force = false) => {
-        if (!nav.clientHeight) return
+        const barHeight = mobileLabel?.parentElement?.offsetHeight || 0
+        if (!barHeight && !nav.clientHeight) return
         const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
         let active = sections[0]
         if (jumpTarget) {
@@ -28,9 +58,13 @@ export function setupScrollspy() {
             ) ?? sections[sections.length - 1]
         } else {
             for (const section of sections) {
-                if (section.heading.getBoundingClientRect().top > 24) break
+                if (section.heading.getBoundingClientRect().top > barHeight + 24) break
                 active = section
             }
+        }
+
+        if (mobileLabel && mobileLabel.textContent !== active.link.title) {
+            mobileLabel.textContent = active.link.title
         }
 
         // Respect manual toggles within a chapter, then follow the next chapter.
@@ -54,7 +88,7 @@ export function setupScrollspy() {
         } else if (!force) return
 
         // Scroll just the outline, and leave it still while someone browses it.
-        if (nav.matches(':hover') || nav.querySelector(':focus-visible')) return
+        if (!nav.clientHeight || nav.matches(':hover') || nav.querySelector(':focus-visible')) return
         const row = link.getBoundingClientRect()
         const box = nav.getBoundingClientRect()
         if (row.top < box.top || row.bottom > box.bottom) {
@@ -122,7 +156,7 @@ export function setupScrollspy() {
     window.addEventListener('scroll', scheduleUpdate, {passive: true})
     document.addEventListener('click', event => {
         const anchor = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]')
-        if (!anchor || !nav.clientHeight) return
+        if (!anchor) return
         jumpTarget = sections.find(({link}) => link.hash === anchor.hash)
         scheduleUpdate()
     })

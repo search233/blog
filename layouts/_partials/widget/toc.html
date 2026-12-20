@@ -1,5 +1,11 @@
 {{ if .Context.Scratch.Get "TOCEnabled" }}
     {{ $zh := eq .Context.Language.Lang "zh" }}
+    <button type="button" hidden class="outline-trigger" aria-controls="outline-sheet" aria-haspopup="dialog">
+        {{ if $zh }}目录{{ else }}Contents{{ end }}
+        <span></span>
+        {{ partial "helper/icon" "chevron-right" }}
+    </button>
+    <dialog id="outline-sheet" aria-labelledby="outline-title" closedby="any"></dialog>
     <section class="widget--toc article-outline">
         <div class="outline-header">
             <h2 id="outline-title">
@@ -11,6 +17,7 @@
             <button type="button" hidden aria-controls="TableOfContents"
                     data-collapse="{{ if $zh }}收起全部{{ else }}Collapse all{{ end }}"
                     data-expand="{{ if $zh }}展开全部{{ else }}Expand all{{ end }}"></button>
+            <button type="button" class="outline-close" aria-label="{{ if $zh }}关闭目录{{ else }}Close contents{{ end }}">×</button>
         </div>
         <nav id="TableOfContents" aria-labelledby="outline-title">
             {{ partial "article/components/toc" .Context | safeHTML }}

@@ -1,0 +1,136 @@
+@media (max-width: 1023px) {
+    .article-page .main-article {
+        // Clip the card corners without creating a scroll container for the sticky bar.
+        overflow: clip;
+    }
+    .article-toc:has(.outline-trigger) {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        padding: 0;
+        background: var(--card-background);
+    }
+    .outline-trigger {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 48px;
+        width: 100%;
+        padding: 0 var(--card-padding);
+        border: solid var(--card-separator-color);
+        border-width: 1px 0;
+        background: var(--ef-bg-green);
+        color: var(--accent-color);
+        font: 600 1.45rem var(--base-font-family);
+        white-space: nowrap;
+        cursor: pointer;
+        &:focus-visible { outline-offset: -3px; }
+        span {
+            flex: 1;
+            min-width: 0;
+            padding-left: 12px;
+            border-left: 1px solid var(--card-separator-color);
+            color: var(--card-text-color-main);
+            font-size: 1.4rem;
+            font-weight: 400;
+            text-align: left;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        svg { width: 18px; height: 18px; transform: rotate(90deg); }
+    }
+    .main-article:has(.article-toc) .article-content [id] { scroll-margin-top: 60px; }
+
+    html:has(#outline-sheet[open]) { overflow: hidden; }
+    #outline-sheet {
+        position: fixed;
+        inset: auto 0 0;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 60rem;
+        max-height: 90vh;
+        max-height: 90dvh;
+        padding: 10px 16px calc(16px + env(safe-area-inset-bottom));
+        border: 0;
+        border-radius: 20px 20px 0 0;
+        color: var(--card-text-color-main);
+        background: var(--card-background);
+        &::backdrop { background: rgba(20, 26, 27, .48); }
+        .outline-header { gap: 8px; margin: 0 0 8px; }
+        h2 { margin-right: auto; font-size: 1.65rem; }
+        button { min-height: 44px; min-width: 44px; font-size: 1.4rem; }
+        .outline-close { display: block; font-size: 2.5rem; }
+        nav {
+            max-height: calc(82vh - 80px);
+            max-height: calc(82dvh - 80px - env(safe-area-inset-bottom));
+        }
+        nav li > a {
+            display: flex;
+            align-items: center;
+            min-height: 44px;
+            padding-block: 9px;
+            margin: 0;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            font-size: 1.5rem;
+        }
+        nav li li a { font-size: 1.4rem; }
+        li button { margin: 0; }
+    }
+
+    .article-page .article-content {
+        .table-wrapper {
+            // The sticky first column must meet the scrollport edge.
+            width: auto;
+            margin-inline: 0;
+            padding-inline: 0;
+            overscroll-behavior-x: contain;
+            table {
+                font-size: 1.4rem;
+                line-height: 1.55;
+                border-collapse: separate;
+                border: solid var(--table-border-color);
+                border-width: 1px 0 0 1px;
+            }
+            td, th { padding: 7px 6px; border-width: 0 1px 1px 0; }
+            th { white-space: nowrap; background: var(--ef-bg-green); }
+            table:has(th:nth-child(4)) {
+                tr > :first-child {
+                    position: sticky;
+                    left: 0;
+                    word-break: keep-all;
+                    max-width: 9em;
+                    background: var(--ef-bg-green);
+                    box-shadow: 2px 0 4px rgba(20, 26, 27, .08);
+                    > a[href^="#"] { white-space: nowrap; }
+                }
+            }
+            table:has(th:nth-child(5)) { min-width: 52rem; }
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .article-page {
+        --card-padding: 16px;
+        --article-line-height: 1.78;
+        .container.main-container main.main { padding-top: 12px; }
+        .main-article {
+            margin-inline: -10px;
+            border-radius: 14px;
+            .article-title { font-size: 2.4rem; line-height: 1.32; text-wrap: balance; }
+            .article-subtitle { font-size: 1.5rem; line-height: 1.6; }
+        }
+        .article-meta > .inline-meta { gap: 8px; }
+        .article-meta time { font-size: 1.22rem; }
+        .article-content {
+            h2, h3, h4 { line-height: 1.5; text-wrap: pretty; }
+            ul, ol { padding-inline-start: 1.4em; }
+            li + li { margin-top: .32em; }
+            p { margin: 1em 0; }
+            hr { margin: 26px auto; }
+            :not(pre) > code { font-size: .92em; overflow-wrap: anywhere; }
+            .highlight pre { font-size: 1.4rem; line-height: 1.55; }
+        }
+    }
+}

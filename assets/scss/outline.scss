@@ -1,4 +1,4 @@
-// Desktop section rail. The inline mobile TOC keeps Stack's own styles.
+// Shared by the desktop sidebar and the mobile contents sheet.
 .article-outline {
     background: transparent;
     border-radius: 0;
@@ -13,6 +13,7 @@
         margin: 0 6px 12px 0;
         min-height: 26px;
     }
+    .outline-close { display: none; }
     h2 {
         gap: 8px;
         margin: 0;
