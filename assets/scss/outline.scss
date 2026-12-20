@@ -1,0 +1,131 @@
+// Desktop section rail. The inline mobile TOC keeps Stack's own styles.
+.article-outline {
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+
+    .outline-header, h2 {
+        display: flex;
+        align-items: center;
+    }
+    .outline-header {
+        justify-content: space-between;
+        margin: 0 6px 12px 0;
+        min-height: 26px;
+    }
+    h2 {
+        gap: 8px;
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 650;
+        svg { color: var(--accent-color); }
+    }
+
+    button {
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 4px;
+        min-height: 26px;
+        font-size: 1.25rem;
+        color: var(--card-text-color-tertiary);
+    }
+    a, button {
+        border-radius: 5px;
+        transition: color .15s, background-color .15s;
+        &:hover, &:focus-visible {
+            color: var(--accent-color-darker);
+            background-color: rgba(var(--link-background-color), .1);
+        }
+        &:focus-visible { outline-offset: -2px; outline-width: 2px; }
+    }
+
+    nav {
+        max-height: clamp(10rem, calc(100vh - 168px), 85vh);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--card-separator-color) transparent;
+        &:hover, &:focus-within { scrollbar-color: var(--card-text-color-tertiary) transparent; }
+        > ol, > ul {
+            position: relative;
+            margin-right: 5px;
+            &::before {
+                content: "";
+                position: absolute;
+                top: 6px;
+                bottom: 6px;
+                left: 2px;
+                width: 1px;
+                background: color-mix(in srgb, var(--card-text-color-tertiary) 35%, transparent);
+            }
+            > li > a:not(:focus-visible) {
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 2;
+                // Padding below a clamped box can expose part of the third line.
+                padding-bottom: 0;
+                margin-bottom: 5px;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+        }
+    }
+
+    ol, ul { list-style: none; padding: 0; margin: 0; }
+    li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        > ol, > ul { grid-column: 1 / -1; }
+    }
+    li button {
+        width: 26px;
+        align-self: start;
+        margin-top: 2px;
+        &::before {
+            content: "";
+            display: block;
+            width: 6px;
+            height: 6px;
+            border: solid currentColor;
+            border-width: 0 1.5px 1.5px 0;
+            margin: 0 auto;
+            transform: rotate(-45deg);
+        }
+        &[aria-expanded="true"]::before { transform: translateY(-2px) rotate(45deg); }
+    }
+    a {
+        display: block;
+        position: relative;
+        padding: 5px 6px 5px 15px;
+        font-size: 1.4rem;
+        font-weight: 550;
+        line-height: 1.45;
+        color: var(--card-text-color-main);
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        &:focus-visible { white-space: normal; overflow-wrap: anywhere; }
+    }
+    li li a {
+        padding-left: 28px;
+        font-size: 1.32rem;
+        color: var(--card-text-color-secondary);
+        font-weight: normal;
+    }
+    li li li a { padding-left: 41px; font-size: 1.28rem; }
+    a[aria-current] {
+        color: var(--accent-color);
+        font-weight: 650;
+        &::before {
+            content: "";
+            position: absolute;
+            left: 1px;
+            top: calc(50% - 8px);
+            height: 16px;
+            width: 3px;
+            border-radius: 3px;
+            background: currentColor;
+        }
+    }
+}

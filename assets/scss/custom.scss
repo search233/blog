@@ -36,8 +36,7 @@ a { text-underline-offset: 4px; }
         order: 1;
         padding-top: 30px;
         max-width: none;
-        .widget-icon { display: none; }
-        .section-title { color: var(--card-text-color-main); }
+        padding-bottom: 24px;
     }
 
     @include respond(lg) {
@@ -255,7 +254,7 @@ a { text-underline-offset: 4px; }
 }
 
 .post-list { display: grid; gap: 18px; }
-.post-preview, .projects-list, .main-article, .widget--toc {
+.post-preview, .projects-list, .main-article {
     border: 1px solid var(--card-separator-color);
     background: var(--card-background);
     box-shadow: var(--shadow-l1);
@@ -531,3 +530,4 @@ footer.site-footer {
 }
 
 @import "rss.scss";
+@import "outline.scss";

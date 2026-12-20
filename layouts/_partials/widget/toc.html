@@ -1,0 +1,19 @@
+{{ if .Context.Scratch.Get "TOCEnabled" }}
+    {{ $zh := eq .Context.Language.Lang "zh" }}
+    <section class="widget--toc article-outline">
+        <div class="outline-header">
+            <h2 id="outline-title">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                    <path d="M2 5h1m4 0h11M2 10h1m4 0h11M2 15h1m4 0h7"/>
+                </svg>
+                {{ T "article.tableOfContents" }}
+            </h2>
+            <button type="button" hidden aria-controls="TableOfContents"
+                    data-collapse="{{ if $zh }}收起全部{{ else }}Collapse all{{ end }}"
+                    data-expand="{{ if $zh }}展开全部{{ else }}Expand all{{ end }}"></button>
+        </div>
+        <nav id="TableOfContents" aria-labelledby="outline-title">
+            {{ partial "article/components/toc" .Context | safeHTML }}
+        </nav>
+    </section>
+{{ end }}
