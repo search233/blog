@@ -1,0 +1,82 @@
+// Everforest Medium — https://github.com/sainnhe/everforest
+// Darken the light syntax colors against the cream background for small text.
+:root {
+    color-scheme: light;
+    --body-background: #efebd4;
+    --card-background: #fdf6e3;
+    --card-text-color-main: #394b46;
+    --card-text-color-secondary: #4b5a5e;
+    --card-text-color-tertiary: #606d62;
+    --card-separator-color: #e0dcc7;
+    --accent-color-darker: #435619;
+    --link-background-color: 141, 161, 1;
+    --pre-text-color: #5c6a72;
+    --pre-background-color: #f4f0d9;
+    --ef-red: #b24544;
+    --ef-orange: #9f5926;
+    --ef-yellow: #87640e;
+    --ef-green: #5c6e14;
+    --ef-aqua: #2c755b;
+    --ef-blue: #317092;
+    --ef-purple: #9b5086;
+    --ef-bg-red: #fde3da;
+    --ef-bg-yellow: #faedcd;
+    --ef-bg-green: #f0f1d2;
+    --ef-bg-blue: #e9f0e9;
+    --ef-bg-purple: #fae8e2;
+
+    &[data-scheme="dark"] {
+        color-scheme: dark;
+        --body-background: #232a2e;
+        --card-background: #2d353b;
+        --card-text-color-main: #d3c6aa;
+        --card-text-color-secondary: #b7c1ad;
+        --card-text-color-tertiary: #9da9a0;
+        --card-separator-color: #475258;
+        --accent-color-darker: #c0d69c;
+        --link-background-color: 167, 192, 128;
+        --pre-text-color: #d3c6aa;
+        --pre-background-color: #232a2e;
+        --ef-red: #e67e80;
+        --ef-orange: #e69875;
+        --ef-yellow: #dbbc7f;
+        --ef-green: #a7c080;
+        --ef-aqua: #83c092;
+        --ef-blue: #7fbbb3;
+        --ef-purple: #d699b6;
+        --ef-bg-red: #514045;
+        --ef-bg-yellow: #4d4c43;
+        --ef-bg-green: #3c4841;
+        --ef-bg-blue: #3a515d;
+        --ef-bg-purple: #4a444e;
+    }
+}
+
+// Match Stack's dark-mode selector so the same mappings work in both modes.
+:root, :root[data-scheme] {
+    --body-text-color: var(--card-text-color-secondary);
+    --accent-color: var(--ef-green);
+    --accent-color-text: var(--card-background);
+    --card-background-selected: var(--ef-bg-green);
+    --blockquote-background-color: var(--ef-bg-green);
+    --code-text-color: var(--accent-color-darker);
+    --code-background-color: rgba(var(--link-background-color), .13);
+    --table-border-color: var(--card-separator-color);
+    --tr-even-background-color: var(--pre-background-color);
+    --kbd-border-color: var(--card-separator-color);
+    --link-background-opacity: .35;
+    --link-background-opacity-hover: .16;
+    --alert-note-color: var(--ef-blue);
+    --alert-note-background: var(--ef-bg-blue);
+    --alert-tip-color: var(--ef-green);
+    --alert-tip-background: var(--ef-bg-green);
+    --alert-important-color: var(--ef-purple);
+    --alert-important-background: var(--ef-bg-purple);
+    --alert-warning-color: var(--ef-yellow);
+    --alert-warning-background: var(--ef-bg-yellow);
+    --alert-caution-color: var(--ef-red);
+    --alert-caution-background: var(--ef-bg-red);
+}
+
+::selection { background: var(--ef-green); color: var(--accent-color-text); }
+mark { background: var(--ef-bg-yellow); color: var(--card-text-color-main); }

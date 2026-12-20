@@ -1,35 +1,12 @@
-// Layout and color tokens shared by Stack and the home page.
+@import "everforest.scss";
+
 :root {
     --base-font-family: "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    --body-background: #f8f9fc;
-    --body-text-color: #546177;
-    --accent-color: #345fc3;
-    --accent-color-darker: #214394;
-    --card-text-color-main: #192941;
-    --card-text-color-secondary: #51637a;
-    --card-text-color-tertiary: #65738a;
-    --card-separator-color: #e4e8f1;
     --card-border-radius: 18px;
-    --soft-blue: #edf3ff;
     --section-separation: 30px;
-    --shadow-l1: 0 4px 14px rgba(41,60,100,.035);
-    --shadow-l2: 0 8px 24px rgba(41,60,100,.08);
-    --link-background-color: 101,150,255;
-    --link-background-opacity: .2;
+    --shadow-l1: 0 4px 14px rgba(35,42,46,.04);
+    --shadow-l2: 0 8px 24px rgba(35,42,46,.1);
     --heading-border-size: 3px;
-
-    &[data-scheme="dark"] {
-        --body-background: #101624;
-        --body-text-color: #bccae1;
-        --accent-color: #aac6ff;
-        --accent-color-darker: #d4e5ff;
-        --card-background: #1a2335;
-        --card-text-color-main: #edf3ff;
-        --card-text-color-secondary: #c3cee1;
-        --card-text-color-tertiary: #a1b0ca;
-        --card-separator-color: #303c52;
-        --soft-blue: #293d60;
-    }
 }
 
 body { color: var(--card-text-color-main); }
@@ -173,10 +150,11 @@ a { text-underline-offset: 4px; }
 [data-scheme="light"] .sun, [data-scheme="dark"] .moon { display: none; }
 
 .welcome {
+    --welcome-fade: rgba(253,246,227,.85);
     isolation: isolate;
     overflow: hidden;
     position: relative;
-    background-color: #e6f1ff;
+    background-color: var(--card-background);
     border-radius: 24px;
     min-height: 312px;
     display: flex;
@@ -193,10 +171,12 @@ a { text-underline-offset: 4px; }
         object-position: 67% 54%;
     }
 
+    > img { filter: hue-rotate(-32deg) saturate(.68) sepia(.22); }
+
     &::before {
         content: "";
         z-index: -1;
-        background: linear-gradient(90deg,rgba(237,246,255,.8),rgba(237,246,255,.54) 33%,transparent 64%);
+        background: linear-gradient(90deg, var(--card-background) 3%, var(--welcome-fade) 38%, transparent 78%);
     }
 
     h1 {
@@ -206,7 +186,7 @@ a { text-underline-offset: 4px; }
         margin: 0;
         font-weight: 700;
         em {
-            color: #3459ae;
+            color: var(--accent-color);
             font: italic 700 1.18em/1 Georgia,serif;
             letter-spacing: -.046em;
         }
@@ -214,7 +194,7 @@ a { text-underline-offset: 4px; }
     p {
         margin: 15px 0 26px;
         max-width: 425px;
-        color: #374e6b;
+        color: var(--card-text-color-main);
         font-size: 1.65rem;
         line-height: 1.8;
         white-space: pre-line;
@@ -227,34 +207,24 @@ a { text-underline-offset: 4px; }
             display: inline-flex;
             gap: 8px;
             align-items: center;
-            background: rgba(255,255,255,.79);
-            border: 1px solid rgba(48,79,136,.15);
-            color: #304664;
+            background: var(--card-background);
+            border: 1px solid var(--card-separator-color);
+            color: var(--card-text-color-main);
             font-size: 1.4rem;
             font-weight: 600;
             border-radius: 10px;
             padding: 0 16px;
             min-height: 41px;
-            &:first-child { background: #243955; color: white; }
-            &:hover { background: #345fc3; color: white; }
+            &:first-child { background: var(--accent-color); color: var(--accent-color-text); }
+            &:hover { background: var(--accent-color-darker); color: var(--accent-color-text); }
         }
         svg { width: 18px; height: 18px; }
     }
 }
 
 [data-scheme="dark"] .welcome {
-    background: #192944;
-    > img { filter: saturate(.85) brightness(.68); }
-    &::before { background: linear-gradient(90deg, #192944 0%, rgba(25,41,68,.89) 33%, transparent 80%); }
-    h1 em { color: #bbd6ff; }
-    p { color: #e2edff; }
-    .profile-links a {
-        background: rgba(33,45,73,.76);
-        border-color: #7485a2;
-        color: white;
-        &:first-child { color: #263654; background: #e9f2ff; }
-        &:hover { color: white; background: #345fc3; }
-    }
+    --welcome-fade: rgba(45,53,59,.96);
+    > img { filter: hue-rotate(-32deg) saturate(.72) sepia(.18) brightness(.65); }
 }
 
 .home-columns {
@@ -329,7 +299,7 @@ a { text-underline-offset: 4px; }
     font-size: 1.3rem;
     span:first-child {
         font-weight: 600;
-        background: var(--soft-blue);
+        background: var(--ef-bg-green);
         color: var(--accent-color);
         padding: 5px 10px;
         border-radius: 6px;
@@ -356,7 +326,7 @@ a { text-underline-offset: 4px; }
     color: var(--card-text-color-main);
     position: relative;
     &:focus-visible { outline-offset: -4px; }
-    &:hover { background: var(--soft-blue); color: var(--accent-color); }
+    &:hover { background: var(--ef-bg-green); color: var(--accent-color); }
     strong { font-size: 1.75rem; font-weight: 650; }
     .project-summary {
         display: block;
@@ -381,9 +351,9 @@ a { text-underline-offset: 4px; }
     width: 46px;
     height: 46px;
     border-radius: 14px;
-    &.flag { background: #fff0eb; color: #d95231; }
-    &.outline { background: #efedff; color: #6d5ceb; }
-    &.sprout { background: #dcf6ed; color: #118768; }
+    &.flag { background: var(--ef-bg-red); color: var(--ef-red); }
+    &.outline { background: var(--ef-bg-blue); color: var(--ef-blue); }
+    &.sprout { background: var(--ef-bg-green); color: var(--ef-green); }
     svg { width: 25px; height: 25px; }
 }
 
@@ -412,20 +382,19 @@ footer.site-footer {
 
 .article-page {
     --card-padding: clamp(22px,3.5vw,38px);
-    --code-text-color: var(--accent-color-darker);
-    --code-background-color: var(--soft-blue);
     .main-article .article-title { font-size: clamp(2.6rem,3vw,3.4rem); }
     .article-subtitle { font-size: 1.65rem; }
     .article-meta { gap: 10px; }
     .article-header .article-meta { flex-flow: row wrap; column-gap: 20px; }
     .article-toc details { box-shadow: none; background: var(--body-background); }
     .article-category a, .article-tags a {
-        background: var(--soft-blue) !important;
+        background: var(--ef-bg-green) !important;
         color: var(--accent-color) !important;
         border-radius: 6px;
         &:hover { text-decoration: underline; }
     }
     .article-content {
+        blockquote:not(.alert) { border-inline-start-color: var(--accent-color); }
         h2 { font-size: 1.4em; }
         h3 { font-size: 1.16em; }
         p { margin: 1.15em 0; }
@@ -496,14 +465,12 @@ footer.site-footer {
         align-items: start;
         min-height: 345px;
         padding: 24px 21px 158px;
-        background: #e7f2ff;
         h1 { font-size: clamp(2.35rem,6.7vw,3.1rem); }
         p { max-width: 330px; }
         .profile-links a { min-height: 36px; font-size: 1.3rem; padding: 0 12px; }
         > img { top: auto; height: 63%; object-position: 78% 50%; }
-        &::before { background: linear-gradient(#e7f2ff 37%, rgba(231,242,255,.7) 48%, transparent 65%); }
+        &::before { background: linear-gradient(var(--card-background) 37%, transparent 67%); }
     }
-    [data-scheme="dark"] .welcome::before { background: linear-gradient(#192944 37%,rgba(25,41,68,.76) 48%,transparent 65%); }
     .post-preview {
         position: relative;
         padding: 19px;
@@ -528,16 +495,19 @@ footer.site-footer {
         padding: 8px 12px;
         font-size: 1.4rem;
         border-radius: 8px;
-        background: var(--soft-blue);
+        background: var(--ef-bg-green);
         &:hover { text-decoration: underline; }
     }
 }
 
-[data-scheme="dark"] {
-    .project-mark.flag { color: #ffac8b; background: #4a3336; }
-    .project-mark.outline { color: #c5b5ff; background: #38325b; }
-    .project-mark.sprout { color: #81dabc; background: #194441; }
-    .illustration { mix-blend-mode: screen; filter: invert(1) hue-rotate(180deg) saturate(1.1) brightness(1.85); }
+.illustration {
+    mix-blend-mode: multiply;
+    filter: hue-rotate(-48deg) saturate(.65);
+}
+
+[data-scheme="dark"] .illustration {
+    mix-blend-mode: screen;
+    filter: invert(1) hue-rotate(132deg) saturate(.65) brightness(1.85);
 }
 
 @media (max-width: 385px) {

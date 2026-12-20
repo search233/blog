@@ -1,0 +1,45 @@
+// Stack imports this partial under each data-scheme. Keep line numbers
+// separate from the scrolling source column when Hugo emits a table.
+.chroma {
+    background: var(--pre-background-color);
+    color: var(--pre-text-color);
+
+    .lntable {
+        display: block;
+        margin: 0;
+        > tbody { display: block; }
+        > tbody > tr { display: flex; }
+        .lntd { padding: 0; border: 0; }
+        .lntd:last-child { flex: 1; overflow-x: auto; }
+    }
+    .ln, .lnt {
+        padding: 0 .4em;
+        color: var(--card-text-color-tertiary);
+        user-select: none;
+    }
+    .lnt { display: block; }
+    .line { padding-left: .4em; }
+    .hl { display: block; background: var(--card-background); }
+    .hl .lnt { box-shadow: inset 2px 0 var(--accent-color); color: var(--accent-color); }
+
+    // Keywords, operators, types, functions and variables.
+    .k, .kd, .kn, .kp, .kr, .nt { color: var(--ef-red); }
+    .o, .ow, .se, .si { color: var(--ef-orange); }
+    .kt, .nc, .ne, .nn { color: var(--ef-yellow); }
+    .nf, .fm, .nb, .nd, .na { color: var(--ef-green); }
+    .nv, .vc, .vg, .vi, .vm, .bp, .nl, .py { color: var(--ef-blue); }
+
+    // Strings, constants and numbers.
+    .s, .sa, .sb, .sc, .dl, .sd, .s2, .sh, .sx, .sr, .s1, .ss, .ld, .cpf { color: var(--ef-aqua); }
+    .kc, .no, .l, .m, .mb, .mf, .mh, .mi, .il, .mo { color: var(--ef-purple); }
+    .c, .ch, .cm, .c1, .cs { color: var(--card-text-color-tertiary); font-style: italic; }
+    .cp { color: var(--ef-blue); }
+
+    // Diffs, markup and shell prompts.
+    .err, .gr, .gd, .gt { color: var(--ef-red); }
+    .gi, .gp { color: var(--ef-green); }
+    .gh, .gu { color: var(--ef-blue); font-weight: bold; }
+    .ge { font-style: italic; }
+    .gs { font-weight: bold; }
+    .gl { text-decoration: underline; }
+}
