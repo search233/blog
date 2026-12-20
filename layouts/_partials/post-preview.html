@@ -1,0 +1,22 @@
+{{ $zh := eq .Language.Lang "zh" }}
+<article>
+    <a class="post-preview" href="{{ .RelPermalink }}">
+        <div>
+            <div class="preview-meta">
+                {{ range first 1 (.GetTerms "categories") }}<span>{{ .LinkTitle }}</span>{{ end }}
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ if $zh }}{{ .Date.Format "2006 年 1 月 2 日" }}{{ else }}{{ .Date.Format "Jan 2, 2006" }}{{ end }}</time>
+                <span>{{ if $zh }}{{ .ReadingTime }} 分钟阅读{{ else }}{{ .ReadingTime }} min read{{ end }}</span>
+            </div>
+            <h3>{{ .Title }}</h3>
+            <p>{{ .Description | default (.Summary | plainify | truncate 90) }}</p>
+            <span class="read-post">{{ if $zh }}阅读全文{{ else }}Read post{{ end }} {{ partial "helper/icon" "forward" }}</span>
+        </div>
+        {{- $cover := .Resources.GetMatch (default "cover.*" .Params.image) -}}
+        {{- $illustration := resources.Get (printf "img/previews/%s.png" .Slug) -}}
+        {{- with $illustration }}{{ $cover = . }}{{ end }}
+        {{ with $cover }}
+            {{ $thumb := .Fit "480x400 webp q89" }}
+            <img class="preview-image{{ if $illustration }} illustration{{ end }}" alt="" src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}">
+        {{ end }}
+    </a>
+</article>

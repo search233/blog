@@ -1,37 +1,22 @@
 ---
-title: Links
-links:
-  - title: GitHub
-    description: GitHub is the world's largest software development platform.
-    website: https://github.com
-    image: https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
-  - title: TypeScript
-    description: TypeScript is a typed superset of JavaScript that compiles to plain JavaScript.
-    website: https://www.typescriptlang.org
-    image: ts-logo-128.jpg
+title: Projects
+slug: projects
+aliases: ["/links/"]
+layout: projects
 menu:
-    main: 
-        weight: -50
-        params:
-            icon: link
-
-comments: false
+    main:
+        weight: -60
+projects:
+    - name: F1 Pit Wall
+      repo: pit-wall
+      summary: Follow live F1 timing, track positions and race control.
+      icon: flag
+    - name: Gemini Outline
+      repo: gemini-outline
+      summary: Jump between prompts and sections in long Gemini chats.
+      icon: outline
+    - name: Grow & Prune
+      repo: Grow-Prune
+      summary: A two-player puzzle game.
+      icon: sprout
 ---
-
-To use this feature, add `links` section to frontmatter.
-
-This page's frontmatter:
-
-```yaml
-links:
-  - title: GitHub
-    description: GitHub is the world's largest software development platform.
-    website: https://github.com
-    image: https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
-  - title: TypeScript
-    description: TypeScript is a typed superset of JavaScript that compiles to plain JavaScript.
-    website: https://www.typescriptlang.org
-    image: ts-logo-128.jpg
-```
-
-`image` field accepts both local and external images.

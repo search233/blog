@@ -3,6 +3,7 @@ title: 相册
 description: 照片分享
 date: 2026-01-26
 slug: image-gallery
+draft: true
 image: cover.jpg
 categories:
     - documentation

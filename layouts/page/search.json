@@ -1,0 +1,14 @@
+{{- /* Keep Stack's search format, including the description readers see on the homepage. */ -}}
+{{- $result := slice -}}
+{{- range partial "helper/pages.html" .Site.Home -}}
+    {{- $terms := (.GetTerms "tags") | append (.GetTerms "categories") -}}
+    {{- $text := slice .Description .Plain -}}
+    {{- range $terms }}{{ $text = $text | append .LinkTitle }}{{ end -}}
+    {{- $content := delimit $text " " -}}
+    {{- $data := dict "title" .Title "date" .Date "permalink" .RelPermalink "content" $content -}}
+    {{- with partial "helper/image" (dict "Image" .Params.image "Resources" .Resources "Context" .) -}}
+        {{- $data = merge $data (dict "image" .Permalink) -}}
+    {{- end -}}
+    {{- $result = $result | append $data -}}
+{{- end -}}
+{{- jsonify $result -}}

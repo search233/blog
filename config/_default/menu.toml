@@ -1,7 +1,7 @@
 [[social]]
     identifier = "github"
     name       = "GitHub"
-    url        = "https://github.com/search233/blog"
+    url        = "https://github.com/search233"
 
     [social.params]
         icon = "brand-github"

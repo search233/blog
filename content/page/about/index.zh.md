@@ -2,17 +2,13 @@
 title: 关于
 description: 关于本站及其作者的一切。
 date: 2026-07-11
-lastmod: 2026-07-12
+lastmod: 2026-12-19
 menu:
     main: 
-        weight: -90
+        weight: -50
         params:
             icon: user
 ---
-
-## 关于网站
-
-本网站施工中，随便看看吧。
 
 ## 关于作者
 

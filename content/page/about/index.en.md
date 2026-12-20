@@ -2,17 +2,13 @@
 title: About
 description: Everything about this site and its author.
 date: 2026-07-11
-lastmod: 2026-07-12
+lastmod: 2026-12-19
 menu:
     main: 
-        weight: -90
+        weight: -50
         params:
             icon: user
 ---
-
-## About This Site
-
-This website is currently under construction. Feel free to look around!
 
 ## About the Author
 

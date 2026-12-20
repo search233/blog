@@ -1,0 +1,41 @@
+{{/* Stack's shared navigation slot is a horizontal masthead on this site. */}}
+{{- $zh := eq .Language.Lang "zh" -}}
+<header class="masthead">
+    <a class="wordmark" href="{{ .Site.Home.RelPermalink }}">
+        {{- with resources.Get .Site.Params.sidebar.avatar -}}
+            {{- $pic := .Resize "100x webp q90" -}}
+            <img src="{{ $pic.RelPermalink }}" width="42" height="42" alt="">
+        {{- end -}}
+        pterocaryz
+    </a>
+    <nav aria-label="{{ if $zh }}主导航{{ else }}Main navigation{{ end }}">
+        {{- range .Site.Menus.main }}
+        <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{- end }}
+    </nav>
+    <div class="tools">
+        {{- if ne .Layout "search" }}
+        {{- with .Site.GetPage "/page/search" -}}
+        <form class="quick-search" action="{{ .RelPermalink }}" role="search">
+            <button type="submit" aria-label="{{ .Title }}">{{ partial "helper/icon" "search" }}</button>
+            <input type="search" name="keyword" placeholder="{{ if $zh }}搜索文章{{ else }}Search posts{{ end }}" aria-label="{{ .Title }}" aria-keyshortcuts="/">
+            <kbd>/</kbd>
+        </form>
+        <a class="search-shortcut" href="{{ .RelPermalink }}" aria-label="{{ .Title }}">{{ partial "helper/icon" "search" }}</a>
+        {{- end }}
+        {{- end }}
+        {{- range .Site.Home.Translations }}
+            {{- $lang := .Language.Lang }}
+            {{- $target := . }}
+            {{- range $.Translations }}
+                {{- if eq .Language.Lang $lang }}{{ $target = . }}{{ end }}
+            {{- end }}
+            <a class="language-link" href="{{ $target.RelPermalink }}" hreflang="{{ $lang }}" lang="{{ $lang }}" title="{{ .Language.Label }}">{{ partial "helper/icon" "language" }}{{ if eq $lang "en" }}EN{{ else }}中{{ end }}</a>
+        {{- end }}
+        {{- if .Site.Params.colorScheme.toggle }}
+        <button id="dark-mode-toggle" type="button" aria-label="{{ if $zh }}切换明暗模式{{ else }}Toggle color scheme{{ end }}">
+            {{ partial "helper/icon" "moon" }}{{ partial "helper/icon" "sun" }}
+        </button>
+        {{- end }}
+    </div>
+</header>

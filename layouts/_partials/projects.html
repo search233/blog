@@ -1,0 +1,9 @@
+<div class="projects-list">
+    {{ range . }}
+    <a class="project-row" href="https://github.com/search233/{{ .repo }}" target="_blank" rel="noopener">
+        <span class="project-mark {{ .icon }}">{{ partial "helper/icon" .icon }}</span>
+        <span><strong>{{ .name }}</strong><span class="project-summary">{{ .summary }}</span></span>
+        {{ partial "helper/icon" "forward" }}
+    </a>
+    {{ end }}
+</div>

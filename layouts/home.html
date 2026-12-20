@@ -1,0 +1,55 @@
+{{ define "body-class" }}home-page{{ end }}
+{{ define "main" }}
+    {{ $zh := eq .Language.Lang "zh" }}
+    {{ $pages := partial "helper/paginator.html" . }}
+    {{ if not $pages.HasPrev }}
+    <section class="welcome">
+        {{ with resources.Get "img/lake.png" }}
+            {{ $wide := .Resize "2160x webp q87" }}
+            {{ $small := .Resize "1080x webp q85" }}
+            <img src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} 1080w, {{ $wide.RelPermalink }} 2160w"
+                 sizes="(max-width: 700px) 650px, (max-width: 1120px) 95vw, 1080px"
+                 width="{{ $wide.Width }}" height="{{ $wide.Height }}" alt="" fetchpriority="high">
+        {{ end }}
+        <div class="welcome-copy">
+            <h1>{{ if $zh }}你好，我是{{ else }}Hi, I'm{{ end }} <em>pterocaryz</em></h1>
+            <p>{{ .Description }}</p>
+            <div class="profile-links">
+                {{ range .Site.Menus.social }}
+                    <a href="{{ .URL }}" rel="me">{{ partial "helper/icon" .Params.icon }}{{ .Name }}</a>
+                {{ end }}
+                {{ with .Site.Home.OutputFormats.Get "rss" }}
+                    <a href="{{ .RelPermalink }}">{{ partial "helper/icon" "rss" }}{{ if $zh }}订阅 RSS{{ else }}RSS feed{{ end }}</a>
+                {{ end }}
+            </div>
+        </div>
+    </section>
+    {{ end }}
+
+    <div class="home-columns">
+        <section>
+            <div class="section-heading">
+                <h2>{{ if $zh }}最新文章{{ else }}Recent posts{{ end }}</h2>
+                {{ with .Site.GetPage "/page/archives" }}
+                    <a href="{{ .RelPermalink }}">{{ if $zh }}全部文章{{ else }}All posts{{ end }} {{ partial "helper/icon" "forward" }}</a>
+                {{ end }}
+            </div>
+            <div class="post-list">
+                {{ range $pages.Pages }}
+                    {{ partial "post-preview" . }}
+                {{ end }}
+            </div>
+            {{ partial "pagination.html" . }}
+        </section>
+        {{ with .Site.GetPage "/page/links" }}
+        <section>
+            <div class="section-heading">
+                <h2>{{ if $zh }}个人项目{{ else }}Featured projects{{ end }}</h2>
+                <a href="{{ .RelPermalink }}">{{ if $zh }}全部项目{{ else }}All projects{{ end }} {{ partial "helper/icon" "forward" }}</a>
+            </div>
+            {{ partial "projects" (first 2 .Params.projects) }}
+        </section>
+        {{ end }}
+    </div>
+    {{ partial "footer/footer" . }}
+{{ end }}

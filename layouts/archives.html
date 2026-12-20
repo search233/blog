@@ -1,0 +1,26 @@
+{{ define "body-class" }}template-archives{{ end }}
+{{ define "main" }}
+    {{ $pages := partial "helper/pages.html" .Site.Home }}
+    <div class="section-heading">
+        <h1>{{ .Title }}</h1>
+        {{ with .Site.GetPage "/page/search" }}
+            <a href="{{ .RelPermalink }}">{{ .Title }} {{ partial "helper/icon" "search" }}</a>
+        {{ end }}
+    </div>
+    {{ with .Site.Taxonomies.categories }}
+        <div class="archive-categories">
+            {{ range .ByCount }}
+                {{ if .Count }}<a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} · {{ .Count }}</a>{{ end }}
+            {{ end }}
+        </div>
+    {{ end }}
+    {{ range $pages.GroupByDate "2006" }}
+        <section class="archives-group" id="{{ .Key }}">
+            <h2 class="section-title">{{ .Key }}</h2>
+            <div class="article-list--compact">
+                {{ range .Pages }}{{ partial "article-list/compact" . }}{{ end }}
+            </div>
+        </section>
+    {{ end }}
+    {{ partial "footer/footer" . }}
+{{ end }}

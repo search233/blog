@@ -1,0 +1,2 @@
+{{ $keys := resources.Get "ts/search-shortcut.ts" | js.Build (dict "minify" hugo.IsProduction) | fingerprint }}
+<script src="{{ $keys.RelPermalink }}" defer></script>

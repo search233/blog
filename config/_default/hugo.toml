@@ -12,7 +12,7 @@ hasCJKLanguage         = true
     path = "github.com/CaiJimmy/hugo-theme-stack/v3"
 
 [pagination]
-    pagerSize = 3
+    pagerSize = 6
 
 [permalinks]
     post = "/p/:slug/"
