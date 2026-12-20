@@ -73,6 +73,10 @@
     }
 
     ol, ul { list-style: none; padding: 0; margin: 0; }
+    // Before the toggle buttons are inserted, avoid flashing the entire tree.
+    @media (scripting: enabled) {
+        li > a + ol, li > a + ul { display: none; }
+    }
     li {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
