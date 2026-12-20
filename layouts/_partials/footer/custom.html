@@ -1,2 +1,18 @@
-{{ $keys := resources.Get "ts/search-shortcut.ts" | js.Build (dict "minify" hugo.IsProduction) | fingerprint }}
-<script src="{{ $keys.RelPermalink }}" defer></script>
+{{ $zh := eq .Language.Lang "zh" }}
+{{ with .Site.Home.OutputFormats.Get "rss" }}
+<dialog id="rss-dialog" aria-labelledby="rss-title" aria-describedby="rss-help" closedby="any">
+    <form method="dialog">
+        <h2 id="rss-title">{{ partial "helper/icon" "rss" }}{{ if $zh }}订阅 RSS{{ else }}Subscribe via RSS{{ end }}</h2>
+        <button aria-label="{{ if $zh }}关闭{{ else }}Close{{ end }}">×</button>
+    </form>
+    <p id="rss-help">{{ if $zh }}复制下方地址，在 RSS 阅读器中选择「添加订阅」，粘贴地址并确认。{{ else }}Copy the feed URL below. In your RSS reader, choose “Add feed”, paste the URL and confirm.{{ end }}</p>
+    <textarea readonly rows="1" aria-label="{{ if $zh }}订阅地址{{ else }}Feed URL{{ end }}">{{ .Permalink }}</textarea>
+    <div class="rss-actions">
+        <a href="{{ .RelPermalink }}" target="_blank" rel="noopener">{{ if $zh }}查看原始 XML{{ else }}View raw XML{{ end }} ↗</a>
+        <button type="button" autofocus aria-live="polite"
+                data-copied="{{ if $zh }}已复制{{ else }}Copied{{ end }}"
+                data-manual="{{ if $zh }}地址已选中，请手动复制。{{ else }}URL selected. Copy it manually.{{ end }}">{{ if $zh }}复制地址{{ else }}Copy URL{{ end }}</button>
+    </div>
+    <p role="status"></p>
+</dialog>
+{{ end }}

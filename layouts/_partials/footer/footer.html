@@ -1,5 +1,5 @@
 <footer class="site-footer">
     <span>© {{ now.Year }} pterocaryz</span>
     <span><a href="https://gohugo.io/">Hugo</a> · <a href="https://github.com/CaiJimmy/hugo-theme-stack">Stack</a> by <a href="https://jimmycai.com/">Jimmy</a></span>
-    {{ with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">{{ partial "helper/icon" "rss" }} RSS</a>{{ end }}
+    {{ with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}" data-rss>{{ partial "helper/icon" "rss" }} RSS</a>{{ end }}
 </footer>

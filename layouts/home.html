@@ -19,7 +19,7 @@
                     <a href="{{ .URL }}" rel="me">{{ partial "helper/icon" .Params.icon }}{{ .Name }}</a>
                 {{ end }}
                 {{ with .Site.Home.OutputFormats.Get "rss" }}
-                    <a href="{{ .RelPermalink }}">{{ partial "helper/icon" "rss" }}{{ if $zh }}订阅 RSS{{ else }}RSS feed{{ end }}</a>
+                    <a href="{{ .RelPermalink }}" data-rss>{{ partial "helper/icon" "rss" }}{{ if $zh }}订阅 RSS{{ else }}Subscribe via RSS{{ end }}</a>
                 {{ end }}
             </div>
         </div>
